@@ -442,12 +442,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margi
 @media (max-width: 820px) { .audience-poll { grid-template-columns: 1fr; gap: 22px; } .resource-row { grid-template-columns: 1fr; padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .poll-track span { transition: none; } }
 .poll-inputs .poll-total { padding-bottom: 12px; border-bottom: 1px solid var(--line-2); color: var(--ink); font-weight: 600; }
-.attendance-status { font: 11px/1.5 var(--mono); color: var(--accent-2); margin-top: 14px; }
-#attendance-error { color: var(--accent-3); }
 #poll-total { border-color: var(--accent-2); color: var(--accent-2); appearance: textfield; }
 #poll-total::-webkit-inner-spin-button { display: none; }
-.poll-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--accent-3); font: 10px var(--mono); }
-.poll-mode:has([hidden]):not(:has(:not([hidden]))) { display: none; }
 .poll-mode .chip-btn { margin-top: 0; }
 .setup-help { margin-top: 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); padding: 12px 16px; font-size: 13px; color: var(--ink-2); }
 .setup-help summary { color: var(--accent); cursor: pointer; font-weight: 600; }

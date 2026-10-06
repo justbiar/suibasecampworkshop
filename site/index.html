@@ -24,7 +24,7 @@
 <div class="topbar">
   <button class="brand" id="brandHome" type="button"><span class="dot"></span>agentic&nbsp;workshop</button>
   <div class="topbar-right">
-    <a class="pdf-link" href="/agents">Agents</a>
+    <a class="pdf-link" href="/start">Human / Agent</a><a class="pdf-link" href="/participants">Participants</a><a class="pdf-link" href="/agents">Agents</a>
     <button class="chip-btn" id="qrBtn" type="button" aria-haspopup="dialog" title="Show QR (Q)">QR</button>
     <a class="pdf-link" href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener" title="Current agent tutorial" data-i18n="workshop.tutorial">Tutorial</a>
     <div class="langs" role="group" aria-label="Language">
@@ -32,7 +32,7 @@
       <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
       <button type="button" data-lang="ms" aria-pressed="false" lang="ms">BM</button>
     </div>
-    <span class="counter" id="counter">01 / 21</span>
+    <span class="counter" id="counter">01 / 23</span>
   </div>
 </div>
 
@@ -49,37 +49,38 @@
           <div id="qrHero" aria-hidden="true"></div>
           <span data-i18n="qr.head">Take it with you.</span>
         </div>
-        <div class="stack-strip"><span>OpenRouter</span><span>Sui</span><span>SuiNS</span><span>Walrus Memory</span></div>
+        <div class="stack-strip"><span>OpenRouter</span><span>Sui</span><span>SuiNS</span><span>Walrus Memory</span></div><div class="lesson-links"><a href="/start">Human / Agent →</a><a href="/join">Join the workshop →</a></div>
         <p class="hint" data-i18n="deck.hint">Arrow keys, or swipe →</p>
       </div>
     </section>
 
     <!-- 02 -->
+    <section class="slide" aria-label="Choose your setup path"><div class="slide-inner"><div class="kicker">02 / YOUR WAY TO BUILD</div><h2>Human or Agent?<br>Choose your guide.</h2><div class="grid cols-2"><div class="card"><span class="tag">HUMAN</span><h3>Follow the tutorial.</h3><p>Scan the QR, choose Human and save your pass. Add only the agent-generated wallet after setup.</p><a href="/join">Save your workshop pass →</a></div><div class="card"><span class="tag">AGENT</span><h3>Bring your AI assistant.</h3><p>Download the Markdown guide and give it to your AI assistant.</p><a href="/agent-guide">Open the AI setup guide →</a></div></div><p class="lesson-note">Add only the agent-generated public address → save → claim 3 Testnet SUI. 3 SUI per pass and wallet, once. Opt in to show your name, build mode and public wallet address so the team can help with gas.</p><div class="lesson-links"><a href="/workshop-agent.md" download>Download .md ↓</a><a href="/participants">Meet the participants →</a></div></div></section>
+
+    <!-- 04 -->
     <section class="slide" aria-label="Contents">
       <div class="slide-inner">
         <div class="kicker" data-i18n="contents.kicker">Contents</div>
         <ol class="contents">
-          <li><button type="button" data-goto="4"><span class="n">01</span><span data-i18n="contents.01">The evolution of software</span></button></li>
-          <li><button type="button" data-goto="11"><span class="n">02</span><span data-i18n="contents.02">Building an agent</span></button></li>
-          <li><button type="button" data-goto="17"><span class="n">03</span><span data-i18n="workshop.part3">Identity &amp; memory on Sui</span></button></li>
+          <li><button type="button" data-goto="5"><span class="n">01</span><span data-i18n="contents.01">The evolution of software</span></button></li>
+          <li><button type="button" data-goto="12"><span class="n">02</span><span data-i18n="contents.02">Building an agent</span></button></li>
+          <li><button type="button" data-goto="18"><span class="n">03</span><span data-i18n="workshop.part3">Identity &amp; memory on Sui</span></button></li>
         </ol>
       </div>
     </section>
 
-    <!-- 03 -->
+    <!-- 04 -->
     <section class="slide slide--poll" aria-label="Before we start">
       <div class="slide-inner">
         <div class="kicker" data-i18n="hands.kicker">Before we start</div>
         <h2 data-i18n="hands.head">A quick show of hands.</h2>
-        <p class="sub" data-i18n="hands.sub">Count the hands in the room. Enter a number for each group to update the chart.</p>
-        <div class="attendance-status" role="status"><span id="attendance-loading" data-i18n="attendance.loading">Connecting to the participant count…</span><span id="attendance-live" data-i18n="attendance.live" hidden>Live · QR participants update automatically</span><span id="attendance-joined" data-i18n="attendance.joined" hidden>You’re counted. Welcome to the workshop!</span><span id="attendance-error" data-i18n="attendance.error" hidden>Participant count unavailable. Reconnecting…</span> <button id="attendance-retry" class="chip-btn" type="button" hidden data-i18n="attendance.retry">Retry</button></div>
+        <p class="sub" data-i18n="hands.sub">Raise your hand for each way you have built something. You can choose more than one.</p>
         <div class="audience-poll" id="audiencePoll">
           <div class="poll-inputs">
-            <label class="poll-total" for="poll-total"><span data-i18n="poll.total">Total participants</span><input id="poll-total" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <div class="poll-mode"><span id="poll-manual" hidden data-i18n="poll.manual">Manual total · saved in this browser</span><button id="poll-auto" class="chip-btn" type="button" hidden data-i18n="poll.auto">Use QR count</button></div>
-            <label for="poll-vibe"><span data-i18n="hands.h1">I vibe-code today</span><input id="poll-vibe" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <label for="poll-high"><span data-i18n="hands.h2">I know a high-level language (Python, JS…)</span><input id="poll-high" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <label for="poll-low"><span data-i18n="hands.h3">I know a low-level language (C, Assembly…)</span><input id="poll-low" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label class="poll-total" for="poll-total"><span data-i18n="poll.total">Room estimate</span><input id="poll-total" type="number" min="0" max="9999" step="1" value="75" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-vibe"><span data-i18n="hands.h1">Have you built with vibe coding?</span><input id="poll-vibe" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-high"><span data-i18n="hands.h2">Have you built with Python or JS, without AI?</span><input id="poll-high" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-low"><span data-i18n="hands.h3">Have you built with C or Assembly, without AI?</span><input id="poll-low" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
             <button type="button" class="chip-btn" id="poll-reset" data-i18n="poll.reset">Reset counts</button>
           </div>
           <figure class="poll-chart" aria-labelledby="poll-caption">
@@ -88,15 +89,15 @@
             <div class="poll-chart-row"><div><span data-i18n="poll.high">High-level languages</span><output for="poll-high poll-total" id="count-high">·</output></div><div class="poll-track"><span id="bar-high"></span></div></div>
             <div class="poll-chart-row"><div><span data-i18n="poll.low">Low-level languages</span><output for="poll-low poll-total" id="count-low">·</output></div><div class="poll-track"><span id="bar-low"></span></div></div>
             <div class="poll-axis" aria-hidden="true"><span>0%</span><span id="poll-max">100%</span></div>
-            <p class="lesson-note" id="poll-empty" data-i18n="poll.empty">Scan the QR or enter a total to calculate percentages.</p>
+            <p class="lesson-note" id="poll-empty" data-i18n="poll.empty">Enter a total to calculate percentages.</p>
           </figure>
         </div>
-        <p class="lesson-note" id="poll-note" data-i18n="poll.note">QR arrivals set the total automatically. Edit it to use a manual total, or choose “Use QR count” to switch back. Groups can overlap; percentages may add up to more than 100%.</p>
+        <p class="lesson-note" id="poll-note" data-i18n="poll.note">Use the event team’s room estimate. Percentages are approximate; groups can overlap.</p>
         <p class="poll-error" id="poll-error" role="alert" hidden data-i18n="poll.error">Use whole numbers from 0 to 9999. A group cannot exceed the total participants.</p>
       </div>
     </section>
 
-    <!-- 04 -->
+    <!-- 05 -->
     <section class="slide slide--divider" aria-label="Part 01">
       <div class="slide-inner">
         <div class="part-n">01</div>
@@ -105,7 +106,7 @@
       </div>
     </section>
 
-    <!-- 05 -->
+    <!-- 06 -->
     <section class="slide slide--binary" aria-label="Binary">
       <canvas class="viz-bg" id="viz-binary" aria-label="A field of bits flickering between 0 and 1"></canvas>
       <div class="slide-inner binary-layout">
@@ -124,7 +125,7 @@ H        e        l        l        o        ·        S        u        i
       </div>
     </section>
 
-    <!-- 06 -->
+    <!-- 07 -->
     <section class="slide slide--lowlevel" aria-label="Low-level languages">
       <div class="slide-inner layer-slide">
         <div class="layer-text">
@@ -155,7 +156,7 @@ int main() {
       </div>
     </section>
 
-    <!-- 07 -->
+    <!-- 08 -->
     <section class="slide" aria-label="High-level languages">
       <div class="slide-inner layer-slide">
         <div class="layer-text">
@@ -168,13 +169,13 @@ int main() {
       </div>
     </section>
 
-    <!-- 08 -->
+    <!-- 09 -->
     <section class="slide" aria-label="Vibe-coding">
       <div class="slide-inner layer-slide">
         <div class="layer-text">
           <div class="layer-mark"><span class="lm-n">03</span><span class="lm-tag" data-i18n="evo.l4.tag">plain language</span></div>
           <h2 data-i18n="evo.l4.h">Vibe-coding</h2>
-          <p class="big" data-i18n="evo.l4.p">Describe what you want in plain language; the AI writes the code, and decides the syntax, the structure, even the language. Another layer of abstraction: the same evolution, one step further.</p>
+          <p class="big" data-i18n="evo.l4.p">Describe what you want in plain language. AI writes the code; you check that it works.</p>
           <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>write a program that prints Hello Sui
 
 <span class="m"># the AI picks the language, writes it, runs it</span>
@@ -184,16 +185,16 @@ int main() {
       </div>
     </section>
 
-    <!-- 09 -->
+    <!-- 10 -->
     <section class="slide" aria-label="Four layers, one evolution">
       <div class="slide-inner">
         <h2 data-i18n="evo.fourhead">Four layers, one evolution.</h2>
         <canvas id="viz-layers" class="viz" aria-label="A 3D stack of the four layers, binary at the base"></canvas>
-        <p class="sub" data-i18n="evo.closing">Each layer hides the one below it. Vibe-coding doesn't replace the others. It sits on top of them, the way Python sits on top of C, and C sits on top of binary.</p>
+        <p class="sub" data-i18n="evo.closing">Each layer hides complexity. Use it to build faster, and know how you will test and verify the result.</p>
       </div>
     </section>
 
-    <!-- 10 -->
+    <!-- 11 -->
     <section class="slide slide--quote" aria-label="Quote">
       <div class="slide-inner">
         <blockquote class="pullquote">
@@ -203,13 +204,13 @@ int main() {
       </div>
     </section>
 
-    <!-- 11 -->
+    <!-- 12 -->
     <section class="slide slide--divider" aria-label="Part 02">
       <div class="slide-inner layer-slide">
         <div class="layer-text">
           <div class="part-n">02</div>
           <h2 data-i18n="agent.head">Building an <span class="serif">agent.</span></h2>
-          <p class="sub" data-i18n="workshop.agent">A local TypeScript program with tools for a Sui wallet, identity and memory. OpenRouter selects tools when needed; the application validates calls and displays verified results.</p>
+          <p class="sub" data-i18n="workshop.agent">From generating code to taking actions. Build a Sui agent and check what it actually does.</p>
         </div>
         <figure class="photo-card" style="width:100%;max-width:480px;margin:0 auto">
           <img src="img/agent-eniac.png" alt="A robot joining a technician at ENIAC, standing in for the agent taking its place alongside early computing" loading="lazy" />
@@ -218,7 +219,7 @@ int main() {
       </div>
     </section>
 
-    <!-- 12 -->
+    <!-- 13 -->
     <section class="slide" aria-label="What is an agent">
       <div class="slide-inner">
         <h2 data-i18n="agent.whathead">What is an agent?</h2>
@@ -227,11 +228,11 @@ int main() {
       </div>
     </section>
 
-<section class="slide " aria-label="The workshop stack"><div class="slide-inner"><div class="kicker" data-i18n="workshop.stack.label">02 / THE WORKSHOP STACK</div><h2 class="" data-i18n="workshop.stack.head">One agent. Four building blocks.</h2><div class="grid cols-2"><div class="card"><span class="tag">01 / REASONING</span><h3>OpenRouter</h3><p class="" data-i18n="workshop.router">Hosted model access for tool selection. The agent runs locally; no model download or GPU is needed.</p></div><div class="card"><span class="tag">02 / WALLET</span><h3>Sui</h3><p class="" data-i18n="workshop.chain">Create a local Ed25519 wallet and read testnet balances through the Sui SDK. Keys stay in the local application.</p></div><div class="card"><span class="tag">03 / IDENTITY</span><h3>SuiNS</h3><p class="" data-i18n="workshop.identity">Resolve a name to an address and read the wallet’s on-chain default name.</p></div><div class="card"><span class="tag">04 / MEMORY</span><h3>Walrus Memory</h3><p class="" data-i18n="workshop.memory">Use MemWal to remember and recall facts across restarts, with a configured account and delegate.</p></div></div></div></section>
+<section class="slide " aria-label="The workshop stack"><div class="slide-inner"><div class="kicker" data-i18n="workshop.stack.label">02 / THE WORKSHOP STACK</div><h2 class="" data-i18n="workshop.stack.head">One agent. Four building blocks.</h2><div class="grid cols-2"><div class="card"><span class="tag">01 / REASONING</span><h3>OpenRouter</h3><p class="" data-i18n="workshop.router">Connect your local agent to a hosted AI model. Create an account now if you need one, then create an API key.</p><div class="lesson-links"><a href="https://openrouter.ai/sign-up" target="_blank" rel="noopener noreferrer">Create an account ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a></div></div><div class="card"><span class="tag">02 / WALLET</span><h3>Sui</h3><p class="" data-i18n="workshop.chain">Create a local Ed25519 wallet and read testnet balances through the Sui SDK. Keys stay in the local application.</p></div><div class="card"><span class="tag">03 / IDENTITY</span><h3>SuiNS</h3><p class="" data-i18n="workshop.identity">Resolve a name to an address and read the wallet’s on-chain default name.</p></div><div class="card"><span class="tag">04 / MEMORY</span><h3>Walrus Memory</h3><p class="" data-i18n="workshop.memory">Use MemWal to remember and recall facts across restarts, with a configured account and delegate.</p></div></div></div></section>
 
-<section class="slide " aria-label="Run the tutorial"><div class="slide-inner"><div class="kicker" data-i18n="workshop.setup.label">02 / SETUP</div><h2 class="" data-i18n="workshop.setup.head">Start with the tutorial.</h2><p class="sub" data-i18n="workshop.setup.intro">macOS / Linux / WSL · Install Git and nvm first. Use Node 22.22.2 or newer; Node 20 will fail with EBADENGINE.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>git clone https://github.com/justbiar/suibasecamp.git &amp;&amp; cd suibasecamp
+<section class="slide " aria-label="Run the tutorial"><div class="slide-inner"><div class="kicker" data-i18n="workshop.setup.label">02 / SETUP</div><h2 class="" data-i18n="workshop.setup.head">Start with the tutorial.</h2><p class="sub" data-i18n="workshop.setup.intro">macOS / Linux / WSL · Git, nvm and Node 22.22.2 or a newer 22.x.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>git clone https://github.com/justbiar/suibasecamp.git &amp;&amp; cd suibasecamp
 nvm install 22 &amp;&amp; nvm use 22 &amp;&amp; node -v
-node scripts/check-node.mjs &amp;&amp; ./setup.sh</pre></div><p class="lesson-note" data-i18n="workshop.setup.verify">Check node -v before installing: it must show v22.22.2 or a newer 22.x. setup.sh checks the version, installs locked dependencies with npm ci, and builds the agent.</p>
+node scripts/check-node.mjs &amp;&amp; ./setup.sh</pre></div><p class="lesson-note" data-i18n="workshop.setup.verify">setup.sh checks Node, installs dependencies and builds the agent. Already cloned? Open setup help below.</p>
 <details class="setup-help"><summary data-i18n="workshop.setup.help">First-time setup or an installation error?</summary>
 <p data-i18n="workshop.setup.nvm">nvm: command not found? Install nvm using the official guide below, reopen your terminal, then run command -v nvm. Continue only when it prints nvm.</p>
 <div class="lesson-links"><a href="https://github.com/nvm-sh/nvm#installing-and-updating" target="_blank" rel="noopener noreferrer">Install nvm ↗</a><a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js downloads ↗</a><a href="https://github.com/nvm-sh/nvm#installing-and-updating" target="_blank" rel="noopener noreferrer">macOS / Linux / WSL guide ↗</a></div>
@@ -241,21 +242,21 @@ node scripts/check-node.mjs &amp;&amp; ./setup.sh</pre></div>
 <p data-i18n="workshop.setup.shell">Run nvm use 22 again in each new terminal before npm commands. On Windows, use WSL for this Bash setup. Without nvm, install a current Node 22.x from the official downloads, reopen the terminal, and verify node -v before running setup.sh.</p>
 </details></div></section>
 
-<section class="slide slide--dense" aria-label="Add your key and run"><div class="slide-inner"><div class="kicker" data-i18n="workshop.setup.label">02 / SETUP</div><h2 class="" data-i18n="workshop.key.head">Add your key. Run the agent.</h2><p class="sub" data-i18n="workshop.setup.env">Create a key on OpenRouter, then run set-key and paste it when asked. No editor, and nothing else in .env changes.</p>
-<div class="lesson-links"><a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Create an OpenRouter key ↗</a></div>
+<section class="slide slide--dense" aria-label="Add your key and run"><div class="slide-inner"><div class="kicker" data-i18n="workshop.setup.label">02 / SETUP</div><h2 class="" data-i18n="workshop.key.head">Add your key. Run the agent.</h2><p class="sub" data-i18n="workshop.setup.env">Run set-key in the tutorial folder and paste your OpenRouter API key when prompted.</p>
+<div class="lesson-links"><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Create an OpenRouter key ↗</a></div>
 <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>npm run set-key
 <span class="m">Paste your OpenRouter key (input hidden):</span> <span class="g">••••••••••••</span></pre></div>
-<p class="lesson-note" data-i18n="workshop.setup.envsave">Typing stays hidden and the key is written straight to .env, which git ignores. It never leaves your machine except to reach OpenRouter.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>npm run agent
-<span class="g">/doctor</span></pre></div><p class="lesson-note" data-i18n="workshop.setup.note">Local slash commands also work without an API key. Model availability depends on the provider.</p></div></section>
+<p class="lesson-note" data-i18n="workshop.setup.envsave">Input stays hidden. The helper saves the key locally in .env. Leave memory settings for the memory step.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>npm run agent
+<span class="g">/doctor</span></pre></div><p class="lesson-note" data-i18n="workshop.setup.note">/doctor checks configuration and service connectivity. It does not test OpenRouter authentication or credit. Wallet and memory setup come next.</p></div></section>
 
-<section class="slide " aria-label="Read verified tool results"><div class="slide-inner"><h2 class="" data-i18n="workshop.trace.head">Read the result. Know the source.</h2><p class="sub" data-i18n="workshop.trace.sub">Create a wallet, then read its balance. The CLI renders verified tool data rather than model-written balances.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>/wallet create
+<section class="slide " aria-label="Read verified tool results"><div class="slide-inner"><h2 class="" data-i18n="workshop.trace.head">Read the result. Know the source.</h2><p class="sub" data-i18n="workshop.trace.sub">/balance reads Sui directly, without a model request. The output shows tool data, not a model-written balance.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>/wallet create
 /balance
 
 <span class="m"># Illustrative result; your balance will differ</span>
 Tool &gt; get_balance
 Verified tool data &gt; get_balance
   network: testnet
-  balanceSui: <span class="g">"0.689"</span></pre></div><p class="lesson-note" data-i18n="workshop.trace.note">Use the official Testnet faucet for test tokens. The current agent supports wallet creation and reads; transfers and swaps are future work.</p></div></section>
+  balanceSui: <span class="g">"0.689"</span></pre></div><p class="lesson-note" data-i18n="workshop.trace.note">Add only the agent-generated public address to My pass, save, then claim 3 Testnet SUI. 3 SUI per pass and wallet, once. Check /balance after claiming. If delivery is unconfirmed, use Check claim status.</p><div class="lesson-links"><a href="/join">My pass &amp; faucet →</a></div></div></section>
 
 <section class="slide slide--divider" aria-label="Part 03"><div class="slide-inner"><div class="part-n">03</div><h2 class="" data-i18n="workshop.identity.head">An identity. <span class="serif">A memory.</span></h2><p class="sub" data-i18n="workshop.identity.intro">Give your agent a name on SuiNS, then teach it a fact it can recall after a restart. Sui provides chain state; Walrus Memory provides persistence.</p></div></section>
 
@@ -271,13 +272,13 @@ npm run agent
 npm run agent  <span class="m"># restart, then ask again</span>
 <span class="g">/recall What is my workshop project?</span></pre></div><p class="lesson-note" data-i18n="workshop.walrus.note">Wait for confirmed persistence before restarting. The relayer receives plaintext and handles embeddings and Seal encryption before Walrus storage. Storage lasts for funded epochs.</p><div class="lesson-links"><a class="link-primary" href="https://staging.memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Memory · Testnet ↗</a><a href="https://docs.wal.app/docs/testnet-reference" target="_blank" rel="noopener noreferrer">Storage · Testnet ↗</a><a class="link-muted" href="https://walrus.xyz/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.wal.app/walrus-memory/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Memory docs ↗</a><a href="https://docs.wal.app/walrus-memory/contract/delegate-key-management" target="_blank" rel="noopener noreferrer">Account &amp; delegate ↗</a></div></div></section>
 
-<section class="slide " aria-label="Join the agent directory"><div class="slide-inner"><div class="kicker" data-i18n="workshop.directory.label">03 / SHARE YOUR AGENT</div><h2 class="" data-i18n="workshop.directory.head">Give your agent a place here.</h2><p class="sub" data-i18n="workshop.directory.intro">Once wallet reads, identity and memory work, register a profile in the workshop’s shared testnet package. Registration is a separate Sui CLI transaction.</p><div class="pipe"><span>01 / Build</span><span>02 / Register</span><span>03 / Discover</span></div><p class="lesson-note" data-i18n="workshop.directory.note">Use the registration guide to align your signer with the wallet you declare. Profiles appear after indexing; a listing is not proof of a running service.</p><div class="lesson-links"><a href="/register-agent" data-i18n="workshop.register">Register your agent →</a><a href="/agents" data-i18n="workshop.directory">Explore the directory →</a></div></div></section>
+<section class="slide " aria-label="Join the agent directory"><div class="slide-inner"><div class="kicker" data-i18n="workshop.directory.label">03 / SHARE YOUR AGENT</div><h2 class="" data-i18n="workshop.directory.head">Give your agent a place here.</h2><p class="sub" data-i18n="workshop.directory.intro">Your workshop pass lists you as a participant. Registering your agent is a separate testnet transaction after wallet, identity and memory work.</p><div class="pipe"><span>01 / Build</span><span>02 / Register</span><span>03 / Discover</span></div><p class="lesson-note" data-i18n="workshop.directory.note">Run npm run register to preview the profile. After checking it, use npm run register -- --yes to submit. Refresh the agent directory after indexing; a listing is not proof of a running service.</p><div class="lesson-links"><a href="/participants">Workshop participants →</a><a href="/register-agent" data-i18n="workshop.register">Register your agent →</a><a href="/agents" data-i18n="workshop.directory">Explore the directory →</a></div></div></section>
 
     <!-- 20 -->
     <section class="slide" aria-label="Sources">
       <div class="slide-inner">
         <div class="kicker" data-i18n="sources.kicker">Sources</div>
-        <div class="resource-directory"><div class="resource-row"><h3>SuiNS</h3><div><a class="link-primary" href="https://testnet.suins.io/" target="_blank" rel="noopener noreferrer">Register on Testnet ↗</a><a class="link-muted" href="https://suins.io/" target="_blank" rel="noopener noreferrer">Mainnet app (costs real SUI) ↗</a><a href="https://docs.sui.io/sui-stack/suins" target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href="https://github.com/justbiar/suibasecamp/blob/main/docs/SUINS.md" target="_blank" rel="noopener noreferrer">Tutorial setup ↗</a></div></div><div class="resource-row"><h3>Walrus Memory</h3><div><a class="link-primary" href="https://staging.memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Testnet dashboard ↗</a><a class="link-muted" href="https://memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Mainnet ↗</a><a href="https://docs.wal.app/walrus-memory/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Walrus storage</h3><div><a href="https://walrus.xyz/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.wal.app/docs/testnet-reference" target="_blank" rel="noopener noreferrer">Testnet network ↗</a><a href="https://docs.wal.app/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Sui</h3><div><a href="https://sui.io/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://faucet.sui.io/" target="_blank" rel="noopener noreferrer">Testnet faucet ↗</a><a href="https://docs.sui.io/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>OpenRouter</h3><div><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a><a href="https://openrouter.ai/docs/quickstart" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div></div><p class="lesson-note"><a href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener noreferrer">Workshop tutorial ↗</a> · <a href="https://github.com/justbiar/suibasecamp/blob/main/docs/WALRUS_MEMORY.md" target="_blank" rel="noopener noreferrer">Memory restart guide ↗</a></p>
+        <div class="resource-directory"><div class="resource-row"><h3>SuiNS</h3><div><a class="link-primary" href="https://testnet.suins.io/" target="_blank" rel="noopener noreferrer">Register on Testnet ↗</a><a class="link-muted" href="https://suins.io/" target="_blank" rel="noopener noreferrer">Mainnet app (costs real SUI) ↗</a><a href="https://docs.sui.io/sui-stack/suins" target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href="https://github.com/justbiar/suibasecamp/blob/main/docs/SUINS.md" target="_blank" rel="noopener noreferrer">Tutorial setup ↗</a></div></div><div class="resource-row"><h3>Walrus Memory</h3><div><a class="link-primary" href="https://staging.memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Testnet dashboard ↗</a><a class="link-muted" href="https://memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Mainnet ↗</a><a href="https://docs.wal.app/walrus-memory/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Walrus storage</h3><div><a href="https://walrus.xyz/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.wal.app/docs/testnet-reference" target="_blank" rel="noopener noreferrer">Testnet network ↗</a><a href="https://docs.wal.app/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Sui</h3><div><a href="https://sui.io/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.sui.io/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>OpenRouter</h3><div><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a><a href="https://openrouter.ai/docs/quickstart" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div></div><p class="lesson-note"><a href="/agent-guide">AI Markdown guide →</a> · <a href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener noreferrer">Workshop tutorial ↗</a> · <a href="https://github.com/justbiar/suibasecamp/blob/main/docs/WALRUS_MEMORY.md" target="_blank" rel="noopener noreferrer">Memory restart guide ↗</a></p>
       </div>
     </section>
 
@@ -286,8 +287,7 @@ npm run agent  <span class="m"># restart, then ask again</span>
       <div class="slide-inner">
         <div class="end-grid">
           <div>
-            <h2 data-i18n="foot.thanks">Thank you. Questions? Let's build.</h2>
-            <p class="sub" data-i18n="foot.blurb">Agentic Workshop, a session at Sui Basecamp 2026 by BIAR. Marina Bay Sands, Singapore · Oct 7–8.</p>
+            <h2 data-i18n="foot.thanks">Thank you for listening.</h2>
             <div class="end-links">
               <a href="https://x.com/justbiar" target="_blank" rel="noopener"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@justbiar</a>
               <a href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener" data-i18n="workshop.tutorial">Tutorial</a>
@@ -332,11 +332,10 @@ npm run agent  <span class="m"># restart, then ask again</span>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="i18n.js?b=15"></script>
+<script src="i18n.js?b=16"></script>
 <script src="scene.js?b=4"></script>
 <script src="viz.js?b=5"></script>
-<script src="app.js?b=8"></script>
-<script src="poll.js?b=4"></script>
-<script src="attendance.js?b=1"></script>
+<script src="app.js?b=9"></script>
+<script src="poll.js?b=5"></script>
 </body>
 </html>

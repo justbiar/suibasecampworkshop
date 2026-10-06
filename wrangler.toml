@@ -2,7 +2,15 @@ name = "suibasecampworkshop"
 compatibility_date = "2026-09-10"
 pages_build_output_dir = "./site"
 
+[vars]
+FAUCET_NETWORK = "testnet"
+FAUCET_ADDRESS = "0xc2ecd18e91a199b48f335e2cd20979cc0a51a114d0f8106ff0944d13989c1a0e"
+
 [env.production]
+
+[env.production.vars]
+FAUCET_NETWORK = "testnet"
+FAUCET_ADDRESS = "0xc2ecd18e91a199b48f335e2cd20979cc0a51a114d0f8106ff0944d13989c1a0e"
 
 [[d1_databases]]
 binding = "ATTENDANCE"

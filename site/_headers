@@ -9,3 +9,6 @@
 
 /Suibasecamp-Workshop.pdf
   Cache-Control: public, max-age=86400
+
+/workshop-agent.md
+  Content-Type: text/plain; charset=utf-8

@@ -1,47 +1,28 @@
-/* Percentages use the room's headcount; groups may overlap. */
+/* Slide 4 uses an editable room estimate; QR visits do not affect it. */
 (function () {
   'use strict';
   if (!document.getElementById('audiencePoll')) return;
   var names = ['vibe', 'high', 'low'];
   var inputs = names.map(function (name) { return document.getElementById('poll-' + name); });
   var totalInput = document.getElementById('poll-total');
-  var allInputs = inputs;
-  var available = false;
-  var sharedTotal = 0;
-  var manual = false;
-  var manualKey = 'sbc-manual-total-v1';
-  try {
-    var storedManual = localStorage.getItem(manualKey);
-    if (storedManual !== null && valid(Number(storedManual))) {
-      manual = true; totalInput.value = Number(storedManual);
-    }
-  } catch (e) {}
-  var storageKey = 'sbc-audience-percentages-v1';
+  var storageKey = 'sbc-audience-percentages-v2';
   function valid(n) { return Number.isInteger(n) && n >= 0 && n <= 9999; }
+  function read(input) { return input.value === '' || input.validity.badInput ? NaN : Number(input.value); }
   try {
     var saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && valid(saved.total) && Array.isArray(saved.counts) && saved.counts.length === 3 && saved.counts.every(valid)) {
-
+      totalInput.value = saved.total;
       inputs.forEach(function (input, i) { input.value = saved.counts[i]; });
-    } else {
-      var old = JSON.parse(localStorage.getItem('sbc-audience-counts-v1'));
-      if (Array.isArray(old) && old.length === 3 && old.every(valid)) {
-        inputs.forEach(function (input, i) { input.value = old[i]; });
-      }
     }
   } catch (e) { /* The poll also works without storage. */ }
-  function read(input) { return input.validity.badInput ? NaN : Number(input.value); }
   function render() {
-    var total = manual ? read(totalInput) : sharedTotal;
-    var totalValid = manual ? valid(total) : available && Number.isSafeInteger(total) && total >= 0;
+    var total = read(totalInput);
+    var totalValid = valid(total);
     var counts = inputs.map(read);
-    var hasError = manual && !totalValid;
-    if (!manual) totalInput.value = available ? total : '';
-    totalInput.setAttribute('aria-invalid', String(manual && !totalValid));
-    document.getElementById('poll-manual').hidden = !manual;
-    document.getElementById('poll-auto').hidden = !manual; 
+    var hasError = !totalValid;
+    totalInput.setAttribute('aria-invalid', String(!totalValid));
     names.forEach(function (name, i) {
-      var ok = valid(counts[i]) && (!totalValid || total === 0 || counts[i] <= total);
+      var ok = valid(counts[i]) && (!totalValid || counts[i] <= total);
       inputs[i].setAttribute('aria-invalid', String(!ok));
       hasError = hasError || !ok;
       var ready = totalValid && total > 0 && ok;
@@ -55,45 +36,15 @@
       try { localStorage.setItem(storageKey, JSON.stringify({ total: total, counts: counts })); } catch (e) {}
     }
   }
-  totalInput.addEventListener('input', function () {
-    manual = true;
-    var value = read(totalInput);
-    try {
-      if (valid(value)) localStorage.setItem(manualKey, String(value));
-    } catch (e) {}
-    render();
-  });
-  document.getElementById('poll-auto').addEventListener('click', function () {
-    manual = false;
-    try { localStorage.removeItem(manualKey); } catch (e) {}
-    render();
-  });
-  allInputs.forEach(function (input) {
+  totalInput.addEventListener('input', render);
+  inputs.forEach(function (input) {
     input.addEventListener('input', render);
     input.addEventListener('blur', function () {
-      if (input.value === '' && !input.validity.badInput) input.value = 0;
+      if (input.value === '' && !input.validity.badInput) { input.value = 0; render(); }
     });
   });
   document.getElementById('poll-reset').addEventListener('click', function () {
-    totalInput.addEventListener('input', function () {
-    manual = true;
-    var value = read(totalInput);
-    try {
-      if (valid(value)) localStorage.setItem(manualKey, String(value));
-    } catch (e) {}
-    render();
-  });
-  document.getElementById('poll-auto').addEventListener('click', function () {
-    manual = false;
-    try { localStorage.removeItem(manualKey); } catch (e) {}
-    render();
-  });
-  allInputs.forEach(function (input) { input.value = 0; });
-    render();
-  });
-  window.addEventListener('attendance:change', function (e) {
-    available = e.detail.available;
-    sharedTotal = e.detail.total;
+    inputs.forEach(function (input) { input.value = 0; });
     render();
   });
   render();

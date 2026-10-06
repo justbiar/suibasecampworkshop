@@ -2,3 +2,13 @@
 node_modules/
 .wrangler/
 .claude/
+
+# Local presenter, private notes and presentation exports.
+presenter-local/
+/AGENTIC-WORKSHOP-slides.md
+/Agentic-Workshop.pptx
+
+# Faucet signing key: local backup and local development secrets.
+.private/
+.dev.vars
+.dev.vars.*
