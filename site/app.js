@@ -168,7 +168,7 @@
   if (qrHero && typeof window.QRCode === "function") {
     try {
       new window.QRCode(qrHero, {
-        text: url, width: 78, height: 78,
+        text: url, width: 264, height: 264,
         colorDark: "#0b0d10", colorLight: "#ffffff",
         correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
       });
