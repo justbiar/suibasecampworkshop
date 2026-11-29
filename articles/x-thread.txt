@@ -1,0 +1,119 @@
+1/
+Sui just ran its first native quantum-safe transaction on Devnet (ML-DSA-65, v1.82.0).
+
+Most takes stop at "Sui is quantum-safe." The real story is two questions:
+
+Why can Sui migrate without changing your address when Bitcoin and Ethereum can't?
+
+And what does it cost? 🧵
+
+2/
+The threat: Shor's algorithm recovers a private key from a public key.
+
+Onchain, your public key is exposed forever after your first transaction. Attackers don't need a quantum computer today. They just record keys and wait.
+
+"Harvest now, forge later."
+
+3/
+So the real question isn't "can a chain add a PQ signature scheme?" Every chain can.
+
+It's: after Q-day, how does the chain tell the real owner apart from an attacker who recovered the same private key?
+
+4/
+On Bitcoin and Ethereum (ECDSA), the private key IS the secret. If Shor hands it to an attacker, they know exactly what you know.
+
+Nothing left to prove. That's why their plans revolve around moving funds to new addresses or smart accounts, before it's too late.
+
+5/
+Sui uses Ed25519. There, your real secret is a 32-byte SEED. The signing key is a SHA-512 hash of it.
+
+Shor gives an attacker the signing key. It does not give them the seed. Reversing SHA-512 has no quantum shortcut.
+
+The real owner still knows something the attacker can't.
+
+6/
+That's the core of Mysten's paper "Post-Quantum Readiness in EdDSA Chains" (ePrint 2025/1368, FC 2026):
+
+Prove in zero knowledge that you know the seed, and bind a new PQ key to the SAME address. Works even for keys exposed years ago and for dormant accounts.
+
+7/
+Sui's plan has 3 layers:
+
+• Address aliases (live): swap your auth key to a PQ key, keep address and objects
+• Same recovery phrase: new path m/94'/784'/… (94 = 1994, year of Shor)
+• zk seed proof: held back as a "killswitch" to rescue late and dormant accounts
+
+8/
+The catch nobody mentions: the zk rescue only works if the chain eventually STOPS accepting plain Ed25519 for unmigrated accounts.
+
+An attacker with your recovered key can still sign valid Ed25519. Someone has to close the old door. When, and who decides, is the open question.
+
+9/
+Now the bill.
+
+Sui signature blob today (Ed25519): 97 bytes
+ML-DSA-65: 5,262 bytes
+
+About 54x bigger.
+
+But verification is 23.2 µs, at parity with Ed25519. Validators don't get slower.
+
+The quantum tax on Sui is paid in bytes, not CPU.
+
+10/
+Back-of-envelope (my math, assuming every tx used ML-DSA-65):
+
++5.2 KB per tx
+At 1,000 TPS ≈ 446 GB/day of extra signature data
+With public-key caching (not in v0) ≈ 278 GB/day
+
+Bandwidth and archives carry the cost, not compute.
+
+11/
+Why it's tolerable on Sui specifically:
+
+• PTBs: one signature can authorize up to 1,024 commands
+• 128 KB tx limit: ML-DSA uses ~4% of it
+• Public-key caching (like zkLogin) can drop the 1,952-byte key after first use
+
+12/
+Sui chose Level 3 (ML-DSA-65) over cheaper ML-DSA-44. Cost: +1,529 bytes per tx (~41%).
+
+Why: per Sui, an AI model halved HAWK's key strength in ~60 hours in July 2026. Doesn't affect ML-DSA, but cryptanalysis is speeding up.
+
+Signatures are permanent. Buy margin.
+
+13/
+And they passed on Falcon, despite 666-byte signatures:
+
+• FIPS 206 not final
+• no canonical seed-to-key derivation (breaks 32-byte backups)
+• floating-point sampling, hard to make side-channel safe
+
+Interesting contrast: Solana's client teams reportedly picked Falcon.
+
+14/
+Vaults use a different family entirely: SLH-DSA (hash-based, only trusts SHA-256).
+
+• Lives in Move, no protocol upgrade needed
+• Different math from ML-DSA, so a lattice break doesn't touch it
+• Mainnet in 2026, before native accounts
+
+Plus hybrid multisig: Ed25519 AND ML-DSA.
+
+15/
+The real risk is implementation, not math. 2026 alone saw several ML-DSA CVEs, including a verifier accepting malleable signatures.
+
+On a blockchain, that can split consensus.
+
+Sui wraps mldsa-native (formally verified), exposes one signing mode, and audits are underway.
+
+16/
+TL;DR
+
+Sui's quantum advantage comes from a choice made long before quantum was a concern: Ed25519 keys come from a hashed seed.
+
+The price: ~5 KB per signature, paid in bytes. Sui chose margin and recoverability over size.
+
+Full deep dive 👇
+[ARTICLE LINK]

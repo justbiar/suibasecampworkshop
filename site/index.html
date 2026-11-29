@@ -55,7 +55,7 @@
     </section>
 
     <!-- 02 -->
-    <section class="slide" aria-label="Choose your setup path"><div class="slide-inner"><div class="kicker">02 / YOUR WAY TO BUILD</div><h2>Human or Agent?<br>Choose your guide.</h2><div class="grid cols-2"><div class="card"><span class="tag">HUMAN</span><h3>Follow the tutorial.</h3><p>Scan the QR, choose Human and save your pass. Add only the agent-generated wallet after setup.</p><a href="/join">Save your workshop pass →</a></div><div class="card"><span class="tag">AGENT</span><h3>Bring your AI assistant.</h3><p>Download the Markdown guide and give it to your AI assistant.</p><a href="/agent-guide">Open the AI setup guide →</a></div></div><p class="lesson-note">Add only the agent-generated public address → save → claim 3 Testnet SUI. 3 SUI per pass and wallet, once. Opt in to show your name, build mode and public wallet address so the team can help with gas.</p><div class="lesson-links"><a href="/workshop-agent.md" download>Download .md ↓</a><a href="/participants">Meet the participants →</a></div></div></section>
+    <section class="slide" aria-label="Choose your setup path"><div class="slide-inner"><div class="kicker">02 / YOUR WAY TO BUILD</div><h2>Human or Agent?<br>Choose your guide.</h2><div class="grid cols-2"><div class="card"><span class="tag">HUMAN</span><h3>Follow the tutorial.</h3><p>Scan the QR, save your name and choose Human. After setup, add the public wallet address your agent generates.</p><a href="/join">Join &amp; add your wallet →</a></div><div class="card"><span class="tag">AGENT</span><h3>Bring your AI assistant.</h3><p>Download the Markdown guide and give it to your AI. Ask it to help you install and verify each step.</p><a href="/agent-guide">Open the AI setup guide →</a></div></div><p class="lesson-note">Save your pass → add your agent-generated public wallet → claim 3 Testnet SUI, once per pass and wallet. Choose whether your name and wallet appear in Participants.</p><div class="lesson-links"><a href="/workshop-agent.md" download>Download .md ↓</a><a href="/participants">Meet the participants →</a></div></div></section>
 
     <!-- 04 -->
     <section class="slide" aria-label="Contents">
@@ -74,13 +74,13 @@
       <div class="slide-inner">
         <div class="kicker" data-i18n="hands.kicker">Before we start</div>
         <h2 data-i18n="hands.head">A quick show of hands.</h2>
-        <p class="sub" data-i18n="hands.sub">Raise your hand for each way you have built something. You can choose more than one.</p>
+        <p class="sub" data-i18n="hands.sub">Count the hands in the room. Enter a number for each group to update the chart.</p>
         <div class="audience-poll" id="audiencePoll">
           <div class="poll-inputs">
-            <label class="poll-total" for="poll-total"><span data-i18n="poll.total">Room estimate</span><input id="poll-total" type="number" min="0" max="9999" step="1" value="75" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <label for="poll-vibe"><span data-i18n="hands.h1">Have you built with vibe coding?</span><input id="poll-vibe" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <label for="poll-high"><span data-i18n="hands.h2">Have you built with Python or JS, without AI?</span><input id="poll-high" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
-            <label for="poll-low"><span data-i18n="hands.h3">Have you built with C or Assembly, without AI?</span><input id="poll-low" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label class="poll-total" for="poll-total"><span data-i18n="poll.total">Total participants</span><input id="poll-total" type="number" min="0" max="9999" step="1" value="75" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-vibe"><span data-i18n="hands.h1">I vibe-code today</span><input id="poll-vibe" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-high"><span data-i18n="hands.h2">I know a high-level language (Python, JS…)</span><input id="poll-high" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
+            <label for="poll-low"><span data-i18n="hands.h3">I know a low-level language (C, Assembly…)</span><input id="poll-low" type="number" min="0" max="9999" step="1" value="0" inputmode="numeric" aria-describedby="poll-note poll-error" /></label>
             <button type="button" class="chip-btn" id="poll-reset" data-i18n="poll.reset">Reset counts</button>
           </div>
           <figure class="poll-chart" aria-labelledby="poll-caption">
@@ -92,7 +92,7 @@
             <p class="lesson-note" id="poll-empty" data-i18n="poll.empty">Enter a total to calculate percentages.</p>
           </figure>
         </div>
-        <p class="lesson-note" id="poll-note" data-i18n="poll.note">Use the event team’s room estimate. Percentages are approximate; groups can overlap.</p>
+        <p class="lesson-note" id="poll-note" data-i18n="poll.note">The total starts at 75; edit it to match the room. Groups can overlap, so percentages may add up to more than 100%.</p>
         <p class="poll-error" id="poll-error" role="alert" hidden data-i18n="poll.error">Use whole numbers from 0 to 9999. A group cannot exceed the total participants.</p>
       </div>
     </section>
@@ -175,7 +175,7 @@ int main() {
         <div class="layer-text">
           <div class="layer-mark"><span class="lm-n">03</span><span class="lm-tag" data-i18n="evo.l4.tag">plain language</span></div>
           <h2 data-i18n="evo.l4.h">Vibe-coding</h2>
-          <p class="big" data-i18n="evo.l4.p">Describe what you want in plain language. AI writes the code; you check that it works.</p>
+          <p class="big" data-i18n="evo.l4.p">Describe what you want in plain language; the AI writes the code, and decides the syntax, the structure, even the language. Another layer of abstraction: the same evolution, one step further.</p>
           <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>write a program that prints Hello Sui
 
 <span class="m"># the AI picks the language, writes it, runs it</span>
@@ -190,7 +190,7 @@ int main() {
       <div class="slide-inner">
         <h2 data-i18n="evo.fourhead">Four layers, one evolution.</h2>
         <canvas id="viz-layers" class="viz" aria-label="A 3D stack of the four layers, binary at the base"></canvas>
-        <p class="sub" data-i18n="evo.closing">Each layer hides complexity. Use it to build faster, and know how you will test and verify the result.</p>
+        <p class="sub" data-i18n="evo.closing">Each layer hides the one below it. Vibe-coding doesn't replace the others. It sits on top of them, the way Python sits on top of C, and C sits on top of binary.</p>
       </div>
     </section>
 
@@ -249,14 +249,14 @@ node scripts/check-node.mjs &amp;&amp; ./setup.sh</pre></div>
 <p class="lesson-note" data-i18n="workshop.setup.envsave">Input stays hidden. The helper saves the key locally in .env. Leave memory settings for the memory step.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>npm run agent
 <span class="g">/doctor</span></pre></div><p class="lesson-note" data-i18n="workshop.setup.note">/doctor checks configuration and service connectivity. It does not test OpenRouter authentication or credit. Wallet and memory setup come next.</p></div></section>
 
-<section class="slide " aria-label="Read verified tool results"><div class="slide-inner"><h2 class="" data-i18n="workshop.trace.head">Read the result. Know the source.</h2><p class="sub" data-i18n="workshop.trace.sub">/balance reads Sui directly, without a model request. The output shows tool data, not a model-written balance.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>/wallet create
+<section class="slide " aria-label="Read verified tool results"><div class="slide-inner"><h2 class="" data-i18n="workshop.trace.head">Read the result. Know the source.</h2><p class="sub" data-i18n="workshop.trace.sub">Create a wallet, then read its balance. The CLI renders verified tool data rather than model-written balances.</p><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre>/wallet create
 /balance
 
 <span class="m"># Illustrative result; your balance will differ</span>
 Tool &gt; get_balance
 Verified tool data &gt; get_balance
   network: testnet
-  balanceSui: <span class="g">"0.689"</span></pre></div><p class="lesson-note" data-i18n="workshop.trace.note">Add only the agent-generated public address to My pass, save, then claim 3 Testnet SUI. 3 SUI per pass and wallet, once. Check /balance after claiming. If delivery is unconfirmed, use Check claim status.</p><div class="lesson-links"><a href="/join">My pass &amp; faucet →</a></div></div></section>
+  balanceSui: <span class="g">"0.689"</span></pre></div><p class="lesson-note" data-i18n="workshop.trace.slush">Save the private key shown after /wallet create. Later, import it into Slush on Testnet to use SuiNS and Walrus. Never paste it into chat or memory.</p><p class="lesson-note" data-i18n="workshop.trace.note">Copy your public wallet address into My pass, save it, then select Claim 3 Testnet SUI. Each pass and wallet can claim once. Check /balance after the claim; if it is still processing, select Check claim status.</p><div class="lesson-links"><a href="/join">My pass &amp; faucet →</a><a href="https://faucet.sui.io/" target="_blank" rel="noopener">Official faucet fallback ↗</a><a href="https://slush.app/" target="_blank" rel="noopener noreferrer">Slush wallet ↗</a></div></div></section>
 
 <section class="slide slide--divider" aria-label="Part 03"><div class="slide-inner"><div class="part-n">03</div><h2 class="" data-i18n="workshop.identity.head">An identity. <span class="serif">A memory.</span></h2><p class="sub" data-i18n="workshop.identity.intro">Give your agent a name on SuiNS, then teach it a fact it can recall after a restart. Sui provides chain state; Walrus Memory provides persistence.</p></div></section>
 
@@ -278,7 +278,7 @@ npm run agent  <span class="m"># restart, then ask again</span>
     <section class="slide" aria-label="Sources">
       <div class="slide-inner">
         <div class="kicker" data-i18n="sources.kicker">Sources</div>
-        <div class="resource-directory"><div class="resource-row"><h3>SuiNS</h3><div><a class="link-primary" href="https://testnet.suins.io/" target="_blank" rel="noopener noreferrer">Register on Testnet ↗</a><a class="link-muted" href="https://suins.io/" target="_blank" rel="noopener noreferrer">Mainnet app (costs real SUI) ↗</a><a href="https://docs.sui.io/sui-stack/suins" target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href="https://github.com/justbiar/suibasecamp/blob/main/docs/SUINS.md" target="_blank" rel="noopener noreferrer">Tutorial setup ↗</a></div></div><div class="resource-row"><h3>Walrus Memory</h3><div><a class="link-primary" href="https://staging.memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Testnet dashboard ↗</a><a class="link-muted" href="https://memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Mainnet ↗</a><a href="https://docs.wal.app/walrus-memory/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Walrus storage</h3><div><a href="https://walrus.xyz/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.wal.app/docs/testnet-reference" target="_blank" rel="noopener noreferrer">Testnet network ↗</a><a href="https://docs.wal.app/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Sui</h3><div><a href="https://sui.io/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.sui.io/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>OpenRouter</h3><div><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a><a href="https://openrouter.ai/docs/quickstart" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div></div><p class="lesson-note"><a href="/agent-guide">AI Markdown guide →</a> · <a href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener noreferrer">Workshop tutorial ↗</a> · <a href="https://github.com/justbiar/suibasecamp/blob/main/docs/WALRUS_MEMORY.md" target="_blank" rel="noopener noreferrer">Memory restart guide ↗</a></p>
+        <div class="resource-directory"><div class="resource-row"><h3>SuiNS</h3><div><a class="link-primary" href="https://testnet.suins.io/" target="_blank" rel="noopener noreferrer">Register on Testnet ↗</a><a class="link-muted" href="https://suins.io/" target="_blank" rel="noopener noreferrer">Mainnet app (costs real SUI) ↗</a><a href="https://docs.sui.io/sui-stack/suins" target="_blank" rel="noopener noreferrer">Documentation ↗</a><a href="https://github.com/justbiar/suibasecamp/blob/main/docs/SUINS.md" target="_blank" rel="noopener noreferrer">Tutorial setup ↗</a></div></div><div class="resource-row"><h3>Walrus Memory</h3><div><a class="link-primary" href="https://staging.memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Testnet dashboard ↗</a><a class="link-muted" href="https://memory.walrus.xyz/" target="_blank" rel="noopener noreferrer">Mainnet ↗</a><a href="https://docs.wal.app/walrus-memory/getting-started/quick-start" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Walrus storage</h3><div><a href="https://walrus.xyz/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://docs.wal.app/docs/testnet-reference" target="_blank" rel="noopener noreferrer">Testnet network ↗</a><a href="https://docs.wal.app/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>Sui</h3><div><a href="https://sui.io/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://faucet.sui.io/" target="_blank" rel="noopener noreferrer">Testnet faucet ↗</a><a href="https://docs.sui.io/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div><div class="resource-row"><h3>OpenRouter</h3><div><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">API keys ↗</a><a href="https://openrouter.ai/docs/quickstart" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div></div></div><p class="lesson-note"><a href="/agent-guide">AI Markdown guide →</a> · <a href="/join">My pass &amp; faucet →</a> · <a href="https://github.com/justbiar/suibasecamp" target="_blank" rel="noopener noreferrer">Workshop tutorial ↗</a> · <a href="https://github.com/justbiar/suibasecamp/blob/main/docs/WALRUS_MEMORY.md" target="_blank" rel="noopener noreferrer">Memory restart guide ↗</a></p>
       </div>
     </section>
 
@@ -332,7 +332,7 @@ npm run agent  <span class="m"># restart, then ask again</span>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="i18n.js?b=16"></script>
+<script src="i18n.js?b=17"></script>
 <script src="scene.js?b=4"></script>
 <script src="viz.js?b=5"></script>
 <script src="app.js?b=10"></script>
